@@ -1,18 +1,23 @@
 import type { ComponentPropsWithoutRef } from "react";
 
 // Discriminated union
-type ButtonProps = {
-  el: "button";
-} & ComponentPropsWithoutRef<"button">;
+type ButtonProps = ComponentPropsWithoutRef<"button"> & {
+  href?: never;
+};
 
-type AnchorProps = {
-  el: "anchor";
-} & ComponentPropsWithoutRef<"a">;
+type AnchorProps = ComponentPropsWithoutRef<"a"> & {
+  href?: string;
+};
+
+// Type predicate
+function isAnchor(props: ButtonProps | AnchorProps): props is AnchorProps {
+  return "href" in props;
+}
 
 export default function Button(props: ButtonProps | AnchorProps) {
   // button, anchor
 
-  if (props.el === "anchor") {
+  if (isAnchor(props)) {
     return <a className="button" {...props}></a>;
   }
 
