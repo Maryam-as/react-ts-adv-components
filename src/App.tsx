@@ -3,9 +3,14 @@ import Input from "./components/Input.tsx";
 import Button from "./components/Button.tsx";
 
 function App() {
+  function handleSave(formData: unknown) {
+    const extractedFormData = formData as { name: string; age: string };
+    console.log(extractedFormData);
+  }
+
   return (
     <main>
-      <Form>
+      <Form onSave={handleSave}>
         <Input type="text" label="Name" id="name" />
         <Input type="number" label="Age" id="age" />
         <p>
